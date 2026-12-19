@@ -159,8 +159,13 @@ const sorted=()=>[...db.ev].sort((a,b)=>b.s-a.s);
 const lastOf=t=>sorted().find(e=>e.t===t);
 
 function norm(x){return{v:1,baby:{name:'',birth:'',...(x?.baby||{})},ev:Array.isArray(x?.ev)?x.ev:[],act:{feed:x?.act?.feed||null,sleep:x?.act?.sleep||null},seeded:x?.seeded||0}}
-function load(d){let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}return norm(x||d?.db)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+const BAK=KEY+'-bak',DAYBAK=KEY+'-jour';
+function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+// Charge les donnees ; si la principale est absente/corrompue, reprend la copie precedente ou celle du jour
+function load(d){let x=rd(KEY);if(!x||!Array.isArray(x.ev)){const b=rd(BAK),j=rd(DAYBAK);const c=[b,j].filter(v=>v&&Array.isArray(v.ev)).sort((p,q)=>q.ev.length-p.ev.length)[0];if(c)x=c}return norm(x||d?.db)}
+// Sauvegarde ; garde toujours la version precedente (BAK) et un instantane par jour (DAYBAK). Ne perd jamais l'historique
+function save(){try{const cur=localStorage.getItem(KEY),nw=JSON.stringify(db);if(cur&&cur!==nw){localStorage.setItem(BAK,cur);const t=dk(now());if(localStorage.getItem(KEY+'-jourdate')!==t){localStorage.setItem(DAYBAK,cur);localStorage.setItem(KEY+'-jourdate',t)}}localStorage.setItem(KEY,nw)}catch(e){}}
+try{navigator.storage?.persist?.()}catch(e){}
 
 function sum(e){const d=e.d||{};let s='';
  switch(e.t){

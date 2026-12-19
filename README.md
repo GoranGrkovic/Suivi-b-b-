@@ -32,3 +32,8 @@ Ou `npx cap open android` puis Run ▶ avec le téléphone branché.
 - APK « debug » : signé avec une clé de test, parfait pour un usage perso. Pour le Play Store il faudra une clé de release.
 - Les mises à jour s'installent par-dessus sans perdre les données (même clé). Si Android refuse, exporte d'abord ta sauvegarde (Réglages → Exporter).
 - Bouton retour Android : ferme la fenêtre ouverte, puis revient à l'accueil.
+
+## Ne jamais perdre l'historique
+- L'APK est signé avec une clé fixe (`android/app/suivi-bebe.keystore`) : les mises à jour s'installent par-dessus sans désinstaller, donc sans perdre les données.
+- L'app garde en plus une copie de secours (version précédente + instantané du jour) dans le téléphone.
+- Exporter une sauvegarde de temps en temps (Réglages → Exporter) reste la meilleure protection.
