@@ -1,0 +1,8 @@
+{
+	"appId": "fr.suivibebe.app",
+	"appName": "Suivi bébé",
+	"webDir": "www",
+	"android": {
+		"adjustMarginsForEdgeToEdge": "force"
+	}
+}
